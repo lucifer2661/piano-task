@@ -1,0 +1,62 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    height:100%;
+    width: 100%;
+}
+
+
+body {
+  display: flex;
+  flex-direction: column; /* ← ADD THIS */
+  justify-content: center;
+  align-items: center;
+  gap: 20px; /* space between title and piano */
+  background-color: aquamarine;
+}
+.piano {
+  position: relative;
+  display: flex;   /* so white keys line up horizontally */
+}
+
+.key.white {
+  width: 60px;
+  height: 200px;
+  background-color: white;
+  border: 1px solid black; /* optional */
+}
+
+.key.black {
+  width: 35px;
+  height: 120px;
+  background-color: black;
+  position: absolute; /* black keys float on top */
+z-index: 10;
+}
+.c-sharp { left: 42px; }
+.d-sharp { left: 102px; }
+.f-sharp { left: 222px; }
+.g-sharp { left: 282px; }
+.a-sharp { left: 342px; }
+/* pressed state — put this *after* your .key.white and .key.black rules */
+.key.pressed {
+  transform: translateY(4px);
+  /* different highlight for white & black so both look good */
+  background-color: #fdd835;    /* for white keys this is fine */
+  color: #111;                  /* just in case you have labels later */
+  transition: transform 80ms ease, background-color 120ms ease;
+}
+
+/* make black keys' pressed highlight look nicer (slightly lighter black) */
+.key.black.pressed {
+  background-color: #333; /* subtle highlight for black keys */
+}
+
+/* optional: add a small shadow so movement is visible */
+.key {
+  transition: transform 80ms ease, background-color 120ms ease;
+}
+
